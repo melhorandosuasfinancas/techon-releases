@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Techon — Baixar App</title>
+<style>
+:root{
+  --bg:#0a0e14;--bg-soft:#121922;--bg-card:#161f2b;--line:#1f2c3a;
+  --ink:#e8eef5;--ink-dim:#8aa0b6;--ink-faint:#566b80;
+  --live:#00e0c6;--accent:#ff4d6d;
+  --font:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:520px;display:flex;align-items:center;
+  background:
+    linear-gradient(to bottom,rgba(10,14,20,0) 0%,var(--bg) 100%),
+    linear-gradient(to right,rgba(10,14,20,.85) 0%,rgba(10,14,20,.3) 60%,transparent 100%),
+    radial-gradient(ellipse 120% 80% at 70% 40%,rgba(0,224,198,.12),transparent 70%),
+    var(--bg);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(900px 600px at 75% 50%,rgba(0,224,198,.07),transparent 65%);
+}
+.hero-content{position:relative;max-width:1200px;margin:0 auto;padding:80px 6% 60px;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,224,198,.1);border:1px solid rgba(0,224,198,.25);
+  color:var(--live);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:6px 14px;border-radius:20px;margin-bottom:22px;
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--live);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(36px,6vw,76px);font-weight:900;letter-spacing:-2px;line-height:1;
+  margin-bottom:16px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,#fff 0%,#9fe9e0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 em{color:var(--live);font-style:normal}
+.hero-sub{font-size:clamp(15px,2vw,20px);color:var(--ink-dim);max-width:520px;line-height:1.6;margin-bottom:36px}
+
+/* ── FEATURES ROW ── */
+.features{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:0}
+.feat{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-dim)}
+.feat span{font-size:18px}
+
+/* ── SECTION ── */
+.section{max-width:1200px;margin:0 auto;padding:56px 6%}
+.section-label{
+  font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--live);margin-bottom:12px;
+}
+.section-title{font-size:clamp(22px,3.5vw,36px);font-weight:800;margin-bottom:8px;letter-spacing:-.5px}
+.section-sub{font-size:15px;color:var(--ink-dim);margin-bottom:40px;line-height:1.6}
+
+/* ── CARDS GRID ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:20px;
+  padding:30px;transition:.2s;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:20px;
+  background:linear-gradient(135deg,rgba(0,224,198,.04),transparent 60%);
+  opacity:0;transition:.2s;pointer-events:none;
+}
+.card:hover{border-color:rgba(0,224,198,.4);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card:hover::before{opacity:1}
+.card-icon{font-size:44px;margin-bottom:20px;line-height:1}
+.card-tag{
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--ink-faint);margin-bottom:8px;
+}
+.card-title{font-size:22px;font-weight:800;margin-bottom:8px;letter-spacing:-.3px}
+.card-sub{font-size:14px;color:var(--ink-dim);line-height:1.6;margin-bottom:24px;flex:1}
+.card-size{
+  font-size:12px;color:var(--ink-faint);margin-bottom:20px;
+  display:flex;align-items:center;gap:6px;
+}
+.card-size::before{content:"";width:16px;height:1px;background:var(--line)}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 24px;border-radius:12px;font-weight:800;font-size:15px;
+  text-decoration:none;transition:.15s;letter-spacing:.2px;
+}
+.btn-primary{background:var(--live);color:#04222a}
+.btn-primary:hover{filter:brightness(1.1);transform:scale(1.02)}
+.btn-outline{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.btn svg{flex:none}
+
+/* ── STEPS ── */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+.step{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:24px}
+.step-num{
+  width:36px;height:36px;border-radius:10px;background:rgba(0,224,198,.1);
+  border:1px solid rgba(0,224,198,.2);color:var(--live);font-weight:900;font-size:16px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+}
+.step-title{font-size:15px;font-weight:700;margin-bottom:8px}
+.step p{font-size:13px;color:var(--ink-dim);line-height:1.6}
+.step code{
+  background:rgba(0,224,198,.08);color:var(--live);
+  font-size:12px;padding:2px 7px;border-radius:5px;font-family:monospace;
+}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--line);max-width:1200px;margin:0 auto;opacity:.5}
+
+/* ── FOOTER ── */
+footer{
+  max-width:1200px;margin:0 auto;padding:32px 6%;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-logo{font-size:20px;font-weight:800;color:var(--live)}
+.footer-logo span{color:var(--ink)}
+footer p{font-size:13px;color:var(--ink-faint)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+
+@media(max-width:600px){
+  .features{gap:16px}
+  .section{padding:40px 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><i></i> App IPTV</div>
+    <h1><span>Tech</span><em>on</em></h1>
+    <p class="hero-sub">Player IPTV com interface Netflix. Filmes, séries e canais ao vivo na sua TV, tablet ou celular — em qualquer plataforma.</p>
+    <div class="features">
+      <div class="feat"><span>🎬</span> Interface Netflix</div>
+      <div class="feat"><span>📺</span> Samsung &amp; LG Smart TV</div>
+      <div class="feat"><span>📱</span> Android &amp; TV Box</div>
+      <div class="feat"><span>⚡</span> Player VLC nativo</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<div class="section">
+  <div class="section-label">Download</div>
+  <div class="section-title">Escolha sua plataforma</div>
+  <p class="section-sub">Baixe a versão compatível com o seu dispositivo. Todos os arquivos são gratuitos.</p>
+
+  <div class="cards">
+
+    <!-- Android v2 -->
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <div class="card-tag">Android · TV Box · Fire TV</div>
+      <div class="card-title">Android / TV Box</div>
+      <p class="card-sub">Compatível com smartphones, tablets, TV Boxes e Fire TV. Instale direto pelo arquivo APK — sem precisar da Play Store.</p>
+      <div class="card-size">APK · ~94 MB</div>
+      <a class="btn btn-primary" href="https://github.com/melhorandosuasfinancas/techon-releases/releases/latest/download/Techon-v2-Android.apk">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar v2 .apk
+      </a>
+    </div>
+
+    <!-- Android PlayPro -->
+    <div class="card">
+      <div class="card-icon">▶️</div>
+      <div class="card-tag">Android · TV Box · Fire TV · Alternativa</div>
+      <div class="card-title">Android / TV Box (Pro)</div>
+      <p class="card-sub">Versão alternativa com player avançado. Ideal para Fire TV Stick e dispositivos que precisam de maior compatibilidade de formatos.</p>
+      <div class="card-size">APK · ~104 MB</div>
+      <a class="btn btn-primary" href="https://github.com/melhorandosuasfinancas/techon-releases/releases/latest/download/Techon-PlayPro-Android.apk">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar Pro .apk
+      </a>
+    </div>
+
+    <!-- Samsung -->
+    <div class="card">
+      <div class="card-icon">🖥️</div>
+      <div class="card-tag">Samsung Smart TV · Tizen</div>
+      <div class="card-title">Samsung Smart TV</div>
+      <p class="card-sub">Para TVs Samsung com sistema Tizen. Instale via pendrive FAT32 ou pelo Tizen Studio com o Developer Mode ativo.</p>
+      <div class="card-size">WGT · 17 KB</div>
+      <a class="btn btn-primary" href="https://github.com/melhorandosuasfinancas/techon-releases/releases/latest/download/Techon-v2.wgt" download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar .wgt
+      </a>
+    </div>
+
+    <!-- LG -->
+    <div class="card">
+      <div class="card-icon">📺</div>
+      <div class="card-tag">LG Smart TV · webOS</div>
+      <div class="card-title">LG Smart TV</div>
+      <p class="card-sub">Para TVs LG com sistema webOS. Instale com o Developer Mode ativo no app "Developer Mode" da LG Content Store.</p>
+      <div class="card-size">IPK · 18 KB</div>
+      <a class="btn btn-primary" href="https://github.com/melhorandosuasfinancas/techon-releases/releases/latest/download/Techon-v2.ipk" download>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar .ipk
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMO INSTALAR ANDROID -->
+<div class="section">
+  <div class="section-label">Guia de instalação</div>
+  <div class="section-title">Android &amp; TV Box</div>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">1</div><div class="step-title">Baixe o APK</div><p>Toque em "Baixar .apk" acima e aguarde o download.</p></div>
+    <div class="step"><div class="step-num">2</div><div class="step-title">Permita fontes externas</div><p>Nas configurações do Android, ative <strong>Instalar de fontes desconhecidas</strong> para o seu gerenciador de arquivos.</p></div>
+    <div class="step"><div class="step-num">3</div><div class="step-title">Instale o arquivo</div><p>Abra o gerenciador de arquivos, localize o APK baixado e toque para instalar.</p></div>
+    <div class="step"><div class="step-num">4</div><div class="step-title">Faça login</div><p>Abra o Techon, insira seu usuário e senha IPTV e aproveite.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMO INSTALAR SAMSUNG -->
+<div class="section">
+  <div class="section-label">Guia de instalação</div>
+  <div class="section-title">Samsung Smart TV</div>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">1</div><div class="step-title">Ative o Developer Mode</div><p>Configurações → Suporte → Sobre Smart TV → clique 5× no número da versão → digite <code>12345</code>.</p></div>
+    <div class="step"><div class="step-num">2</div><div class="step-title">Reinicie a TV</div><p>A TV reinicia com o modo desenvolvedor ativo. O ícone aparece na tela.</p></div>
+    <div class="step"><div class="step-num">3</div><div class="step-title">Copie para pendrive</div><p>Salve o <strong>.wgt</strong> num pendrive formatado em FAT32 e conecte na TV.</p></div>
+    <div class="step"><div class="step-num">4</div><div class="step-title">Instale o app</div><p>Na TV, vá em Arquivos, localize o .wgt e confirme a instalação.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMO INSTALAR LG -->
+<div class="section">
+  <div class="section-label">Guia de instalação</div>
+  <div class="section-title">LG Smart TV</div>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">1</div><div class="step-title">Instale o Developer Mode</div><p>Na LG Content Store, busque <strong>"Developer Mode"</strong> e instale o app.</p></div>
+    <div class="step"><div class="step-num">2</div><div class="step-title">Ative o modo dev</div><p>Abra o app Developer Mode na TV e ative. Anote o IP da TV.</p></div>
+    <div class="step"><div class="step-num">3</div><div class="step-title">Instale via PC</div><p>No PC, baixe o .ipk e use o <strong>ares-install</strong> (LG webOS CLI) apontando para o IP da TV.</p></div>
+    <div class="step"><div class="step-num">4</div><div class="step-title">Abra em Meus Apps</div><p>O Techon aparece em <strong>Meus Apps</strong> na LG. Pronto!</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<footer>
+  <div class="footer-logo">Tech<span>on</span></div>
+  <p>Player IPTV — v2.0</p>
+  <p style="color:var(--ink-faint);font-size:12px">© 2026 Techon</p>
+</footer>
+
+</body>
+</html>
